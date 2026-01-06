@@ -83,4 +83,16 @@ void main() {
       );
     });
   });
+
+  group('StringCalculator - Ignore invalid number characters in the string',
+      () {
+    test('Only return sum of number characters', () {
+      final calculator = StringCalculator();
+      expect(calculator.add('2,6,z'), 8);
+    });
+    test('Only return sum of number characters', () {
+      final calculator = StringCalculator();
+      expect(calculator.add('2,' ',z'), 2);
+    });
+  });
 }

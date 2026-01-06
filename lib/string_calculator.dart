@@ -24,7 +24,7 @@ class StringCalculator {
     final normalized = numbersStr.replaceAll('\n', delimiter);
     final parts = normalized.split(delimiter);
 
-    final nums = parts.map(int.parse).toList();
+    final nums = parts.map((part) => int.tryParse(part) ?? 0).toList();
     final negatives = nums.where((n) => n < 0).toList();
 
     if (negatives.isNotEmpty) {
