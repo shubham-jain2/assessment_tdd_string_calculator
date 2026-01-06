@@ -30,4 +30,12 @@ void main() {
       expect(calculator.add('10,20,30'), 60);
     });
   });
+
+  group('StringCalculator - Feature 5: New Lines Between Numbers', () {
+    test('handles new lines between numbers', () {
+      final calculator = StringCalculator();
+      expect(calculator.add('1\n2,3'), 6);
+      expect(calculator.add('1\n2\n3'), 6);
+    });
+  });
 }
