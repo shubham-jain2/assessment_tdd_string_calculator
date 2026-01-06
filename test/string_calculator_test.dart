@@ -15,4 +15,11 @@ void main() {
       expect(calculator.add('1'), 1);
     });
   });
+
+  group('StringCalculator - Feature 3: Two Numbers', () {
+    test('returns sum of two comma-separated numbers', () {
+      final calculator = StringCalculator();
+      expect(calculator.add('1,5'), 6);
+    });
+  });
 }
