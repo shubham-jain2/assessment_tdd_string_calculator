@@ -47,4 +47,18 @@ void main() {
       expect(calculator.add('//-\n1-2-3'), 6);
     });
   });
+
+  group('StringCalculator - Feature 7: Negative Number Exception', () {
+    test('throws exception for single negative number', () {
+      final calculator = StringCalculator();
+      expect(
+        () => calculator.add('-1'),
+        throwsA(isA<Exception>().having(
+          (e) => e.toString(),
+          'message',
+          contains('negative numbers not allowed -1'),
+        )),
+      );
+    });
+  });
 }

@@ -1,3 +1,11 @@
+class NegativeNumberException implements Exception {
+  final String message;
+  NegativeNumberException(this.message);
+
+  @override
+  String toString() => 'NegativeNumberException: $message';
+}
+
 class StringCalculator {
   int add(String numbers) {
     if (numbers.isEmpty) {
@@ -15,6 +23,15 @@ class StringCalculator {
 
     final normalized = numbersStr.replaceAll('\n', delimiter);
     final parts = normalized.split(delimiter);
-    return parts.map(int.parse).reduce((a, b) => a + b);
+
+    final nums = parts.map(int.parse).toList();
+    final negatives = nums.where((n) => n < 0).toList();
+
+    if (negatives.isNotEmpty) {
+      throw NegativeNumberException(
+          'negative numbers not allowed ${negatives.join(', ')}');
+    }
+
+    return nums.reduce((a, b) => a + b);
   }
 }
