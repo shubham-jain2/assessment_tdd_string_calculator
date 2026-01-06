@@ -61,4 +61,26 @@ void main() {
       );
     });
   });
+
+  group('StringCalculator - Feature 8: Multiple Negative Numbers', () {
+    test('shows all negative numbers in exception message', () {
+      final calculator = StringCalculator();
+      expect(
+        () => calculator.add('-1,2,-3'),
+        throwsA(isA<Exception>().having(
+          (e) => e.toString(),
+          'message',
+          contains('negative numbers not allowed -1, -3'),
+        )),
+      );
+      expect(
+        () => calculator.add('1,-2,-3,-4'),
+        throwsA(isA<Exception>().having(
+          (e) => e.toString(),
+          'message',
+          contains('negative numbers not allowed -2, -3, -4'),
+        )),
+      );
+    });
+  });
 }
