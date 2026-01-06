@@ -38,4 +38,13 @@ void main() {
       expect(calculator.add('1\n2\n3'), 6);
     });
   });
+
+  group('StringCalculator - Feature 6: Custom Delimiters', () {
+    test('supports custom delimiter format', () {
+      final calculator = StringCalculator();
+      expect(calculator.add('//;\n1;2'), 3);
+      expect(calculator.add('//|\n1|2|3'), 6);
+      expect(calculator.add('//-\n1-2-3'), 6);
+    });
+  });
 }

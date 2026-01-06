@@ -3,8 +3,18 @@ class StringCalculator {
     if (numbers.isEmpty) {
       return 0;
     }
-    final normalized = numbers.replaceAll('\n', ',');
-    final parts = normalized.split(',');
+
+    String delimiter = ',';
+    String numbersStr = numbers;
+
+    if (numbers.startsWith('//')) {
+      final newlineIndex = numbers.indexOf('\n');
+      delimiter = numbers.substring(2, newlineIndex);
+      numbersStr = numbers.substring(newlineIndex + 1);
+    }
+
+    final normalized = numbersStr.replaceAll('\n', delimiter);
+    final parts = normalized.split(delimiter);
     return parts.map(int.parse).reduce((a, b) => a + b);
   }
 }
