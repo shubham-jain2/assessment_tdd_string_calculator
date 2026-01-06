@@ -8,4 +8,11 @@ void main() {
       expect(calculator.add(''), 0);
     });
   });
+
+  group('StringCalculator - Feature 2: Single Number', () {
+    test('returns the number for single number input', () {
+      final calculator = StringCalculator();
+      expect(calculator.add('1'), 1);
+    });
+  });
 }
