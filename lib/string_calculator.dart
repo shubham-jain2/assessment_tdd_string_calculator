@@ -4,9 +4,6 @@ class StringCalculator {
       return 0;
     }
     final parts = numbers.split(',');
-    if (parts.length == 1) {
-      return int.parse(numbers);
-    }
-    return int.parse(parts[0]) + int.parse(parts[1]);
+    return parts.map(int.parse).reduce((a, b) => a + b);
   }
 }
