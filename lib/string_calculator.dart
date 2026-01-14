@@ -33,11 +33,6 @@ class StringCalculator {
           'negative numbers not allowed ${negatives.join(', ')}');
     }
 
-    switch (delimiter) {
-      case "*":
-        return nums.reduce((a, b) => a * b);
-      default:
-        return nums.reduce((a, b) => a + b);
-    }
+    return nums.reduce((a, b) => delimiter == "*" ? (a * b) : (a + b));
   }
 }
