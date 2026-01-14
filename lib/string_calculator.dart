@@ -1,5 +1,6 @@
 class NegativeNumberException implements Exception {
   final String message;
+
   NegativeNumberException(this.message);
 
   @override
@@ -32,6 +33,11 @@ class StringCalculator {
           'negative numbers not allowed ${negatives.join(', ')}');
     }
 
-    return nums.reduce((a, b) => a + b);
+    switch (delimiter) {
+      case "*":
+        return nums.reduce((a, b) => a * b);
+      default:
+        return nums.reduce((a, b) => a + b);
+    }
   }
 }

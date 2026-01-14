@@ -48,6 +48,13 @@ void main() {
     });
   });
 
+  // Iit should take a custom delimiter and if its a star (*) it should multiply instead of addition
+  // The method should recognise the * delimiter
+  test("Support * delimiter", () {
+    final calculator = StringCalculator();
+    expect(calculator.add("//*\n1*2"), 2);
+  });
+
   group('StringCalculator - Feature 7: Negative Number Exception', () {
     test('throws exception for single negative number', () {
       final calculator = StringCalculator();
@@ -95,4 +102,6 @@ void main() {
       expect(calculator.add('2,' ',z'), 2);
     });
   });
+
+
 }
