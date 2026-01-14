@@ -8,7 +8,7 @@ class NegativeNumberException implements Exception {
 }
 
 class StringCalculator {
-  int add(String numbers) {
+  int evaluate(String numbers) {
     if (numbers.isEmpty) {
       return 0;
     }
